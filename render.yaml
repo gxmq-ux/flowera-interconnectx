@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: flowera
+    name: flowera-x
     runtime: node
     plan: free
     buildCommand: npm install --include=dev && npm run build
