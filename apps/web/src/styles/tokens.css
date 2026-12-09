@@ -1,0 +1,57 @@
+/* FlowEra design tokens. Three colours only: canvas, ink, one wild-card accent.
+   Every other value is an opacity step of ink or canvas. */
+:root {
+  --canvas: #f4f3ef;          /* Warm Alabaster */
+  --ink: #141517;             /* Graphite Carbon */
+  --wild: #ff3b1d;            /* Signal Vermilion. The only accent, <8% surface */
+
+  --ink-rgb: 20, 21, 23;
+  --canvas-rgb: 244, 243, 239;
+  --wild-rgb: 255, 59, 29;
+
+  --ink-100: rgb(var(--ink-rgb));
+  --ink-65: rgba(var(--ink-rgb), 0.65);
+  --ink-35: rgba(var(--ink-rgb), 0.35);
+  --ink-10: rgba(var(--ink-rgb), 0.10);
+  --ink-06: rgba(var(--ink-rgb), 0.06);
+  --hairline: 1px solid rgba(var(--ink-rgb), 0.12);
+
+  /* Accent text on canvas: vermilion fails 4.5:1 for small text, so accent is never used for body copy. */
+  --on-ink: var(--canvas);
+  --on-wild: #141517;
+
+  /* Liquid Glass */
+  --glass-fill: rgba(255, 255, 255, 0.58);
+  --glass-rim-hi: rgba(255, 255, 255, 0.85);
+  --glass-rim-lo: rgba(var(--ink-rgb), 0.14);
+  --glass-inset: inset 0 1px 1px rgba(255, 255, 255, 0.75), inset 0 -12px 24px rgba(var(--ink-rgb), 0.03);
+  --glass-elev: 0 12px 32px -12px rgba(var(--ink-rgb), 0.12);
+  --glass-sheen: rgba(255, 255, 255, 0.14);
+
+  --font-display: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --u: 8px;
+  --max: 1320px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);   /* damped, no overshoot */
+  --dur: 280ms;
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --canvas: #0f1012;          /* Matte Obsidian, neutral, no blue cast */
+  --ink: #f4f3ef;
+  --ink-rgb: 244, 243, 239;
+  --canvas-rgb: 15, 16, 18;
+  --on-ink: #0f1012;
+  --glass-fill: rgba(28, 30, 34, 0.52);
+  --glass-rim-hi: rgba(255, 255, 255, 0.22);
+  --glass-rim-lo: rgba(0, 0, 0, 0.5);
+  --glass-inset: inset 0 1px 1px rgba(255, 255, 255, 0.10), inset 0 -12px 24px rgba(0, 0, 0, 0.18);
+  --glass-elev: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+  --glass-sheen: rgba(255, 255, 255, 0.08);
+  color-scheme: dark;
+}

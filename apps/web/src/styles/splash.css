@@ -1,0 +1,460 @@
+.splash {
+  min-height: 100dvh;
+  background: var(--canvas);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+.splash-nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(var(--canvas-rgb), 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: var(--hairline);
+}
+
+.splash-nav {
+  max-width: var(--max);
+  margin: 0 auto;
+  height: 72px;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.splash-nav__right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tab-organizer {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border: var(--hairline);
+  border-radius: 999px;
+  background: rgba(var(--canvas-rgb), 0.6);
+}
+
+.tab-organizer__link {
+  height: 34px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ink-65);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.tab-organizer__link:hover {
+  color: var(--ink);
+}
+
+.tab-organizer__link[data-active='true'] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.mobile-menu-btn {
+  display: none;
+}
+
+/* Mobile full-height minimal drawer */
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--canvas);
+  padding: 20px var(--gutter) 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.mobile-drawer__links {
+  display: grid;
+  gap: 8px;
+}
+
+.mobile-drawer__link {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+  padding: 12px 0;
+  border-bottom: var(--hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ---------- Hero & Geometric Depth Composition ---------- */
+.hero {
+  position: relative;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(64px, 10vw, 136px) var(--gutter) clamp(72px, 10vw, 144px);
+  min-height: min(760px, calc(100dvh - 72px));
+  display: flex;
+  align-items: center;
+}
+
+.hero__copy {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  display: grid;
+  gap: 28px;
+}
+
+.hero__headline {
+  font-size: clamp(46px, 7.6vw, 104px);
+  letter-spacing: -0.045em;
+  line-height: 0.96;
+  font-weight: 600;
+}
+
+.hero__sub {
+  max-width: 580px;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.5;
+  color: var(--ink-65);
+}
+
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Interactive geometric shapes layer (back & front Z-planes, strictly pointer-events: none) */
+.geo-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.geo-stage--back {
+  z-index: 1;
+}
+
+.geo-stage--front {
+  z-index: 3;
+}
+
+.geo {
+  position: absolute;
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* Translucent glass shapes — subtly refract headline edges without harming contrast */
+.geo--glass-squircle {
+  top: clamp(44px, 8vw, 96px);
+  left: clamp(240px, 34vw, 490px);
+  width: clamp(120px, 15vw, 196px);
+  height: clamp(120px, 15vw, 196px);
+  border-radius: 38px;
+  background: rgba(var(--canvas-rgb), 0.22);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(var(--ink-rgb), 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.geo--glass-disc {
+  top: clamp(170px, 21vw, 260px);
+  left: clamp(-14px, 1vw, 24px);
+  width: clamp(84px, 9vw, 128px);
+  height: clamp(84px, 9vw, 128px);
+  border-radius: 50%;
+  background: rgba(var(--canvas-rgb), 0.18);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  border: 1px solid rgba(var(--ink-rgb), 0.15);
+}
+
+.geo--glass-bar {
+  bottom: clamp(128px, 16vw, 208px);
+  right: clamp(72px, 16vw, 240px);
+  width: clamp(180px, 24vw, 312px);
+  height: 54px;
+  border-radius: 14px;
+  background: rgba(var(--canvas-rgb), 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(var(--ink-rgb), 0.16);
+}
+
+/* Opaque / hairline structural ink shapes */
+.geo--ink-ring {
+  top: clamp(54px, 7vw, 92px);
+  right: clamp(24px, 7vw, 104px);
+  width: clamp(164px, 22vw, 288px);
+  height: clamp(164px, 22vw, 288px);
+  border-radius: 50%;
+  border: 1.5px solid rgba(var(--ink-rgb), 0.22);
+}
+
+.geo--ink-block {
+  top: clamp(120px, 14vw, 180px);
+  right: clamp(72px, 11vw, 168px);
+  width: clamp(72px, 8vw, 112px);
+  height: clamp(72px, 8vw, 112px);
+  border-radius: 24px;
+  background: var(--ink);
+}
+
+.geo--ink-diagonal {
+  top: clamp(80px, 10vw, 140px);
+  right: clamp(110px, 18vw, 250px);
+  width: 1px;
+  height: clamp(180px, 24vw, 320px);
+  background: rgba(var(--ink-rgb), 0.22);
+  transform-origin: center;
+}
+
+/* Wild-card accent anchors (strictly tiny punctuation < 2% surface) */
+.geo--wild-dot {
+  top: clamp(92px, 11vw, 142px);
+  right: clamp(58px, 9.5vw, 146px);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--wild);
+}
+
+.geo--wild-rule {
+  bottom: clamp(148px, 18vw, 228px);
+  right: clamp(90px, 17vw, 256px);
+  width: 44px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--wild);
+}
+
+/* ---------- Sections ---------- */
+.splash-section {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(64px, 8vw, 112px) var(--gutter);
+  border-top: var(--hairline);
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  gap: 24px 48px;
+  align-items: end;
+  margin-bottom: 48px;
+}
+
+.section-title {
+  font-size: clamp(32px, 4.2vw, 54px);
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+/* Feature architecture grid */
+.arch-layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.arch-list {
+  display: grid;
+  gap: 6px;
+}
+
+.arch-item {
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border: var(--hairline);
+  border-radius: 14px;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.arch-item:hover {
+  background: var(--ink-06);
+}
+
+.arch-item[aria-selected='true'] {
+  background: var(--ink);
+  color: var(--on-ink);
+  border-color: var(--ink);
+}
+
+.arch-item[aria-selected='true'] .arch-item__index {
+  color: var(--wild);
+}
+
+.arch-item__index {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-65);
+}
+
+.arch-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 16px;
+  border-top: var(--hairline);
+}
+
+/* Interoperability Matrix */
+.matrix-wrap {
+  overflow-x: auto;
+  border: var(--hairline);
+  border-radius: 20px;
+}
+
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+  font-size: 14px;
+}
+
+.matrix-table th,
+.matrix-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: var(--hairline);
+}
+
+.matrix-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.matrix-table th {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-65);
+  background: var(--ink-06);
+}
+
+/* Pricing */
+.billing-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border: var(--hairline);
+  border-radius: 999px;
+  background: var(--ink-06);
+}
+
+.billing-switch button {
+  height: 34px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--ink-65);
+}
+
+.billing-switch button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.price-num {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.price-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.price-list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.splash-footer {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 40px var(--gutter) 56px;
+  border-top: var(--hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 960px) {
+  .section-head,
+  .arch-layout,
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+  .arch-spec-grid {
+    grid-template-columns: 1fr;
+  }
+  .geo--ink-block,
+  .geo--glass-bar {
+    display: none;
+  }
+}
+
+@media (max-width: 780px) {
+  .tab-organizer {
+    display: none;
+  }
+  .mobile-menu-btn {
+    display: inline-grid;
+  }
+  .geo--glass-squircle {
+    left: auto;
+    right: 16px;
+    top: 36px;
+    width: 96px;
+    height: 96px;
+  }
+  .geo--glass-disc,
+  .geo--ink-diagonal {
+    display: none;
+  }
+}

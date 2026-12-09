@@ -1,0 +1,16 @@
+{
+  "name": "FlowEra InterConnectX",
+  "short_name": "FlowEra",
+  "start_url": "/platform",
+  "display": "standalone",
+  "background_color": "#F4F3EF",
+  "theme_color": "#141517",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

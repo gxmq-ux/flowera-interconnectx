@@ -1,0 +1,123 @@
+/* Liquid Glass Squircle Optical Stack */
+.sq {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sq__shadow,
+.sq__rim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sq__shadow {
+  z-index: 0;
+}
+
+.sq__shadow-path {
+  fill: rgba(var(--ink-rgb), 0.14);
+}
+:root[data-theme='dark'] .sq__shadow-path {
+  fill: rgba(0, 0, 0, 0.58);
+}
+
+.sq__rim {
+  z-index: 3;
+}
+
+.sq__body {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 28px;
+}
+
+.sq--glass > .sq__body {
+  background: var(--glass-fill);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  box-shadow: var(--glass-inset);
+}
+
+/* Interactive radial specular highlight along glass surface (opacity 0.08 - 0.14) */
+.sq--glass > .sq__body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 0%),
+    var(--glass-sheen),
+    transparent 65%
+  );
+  z-index: 0;
+}
+
+.sq--glass:hover > .sq__body::before {
+  opacity: 1;
+}
+
+.sq--ink > .sq__body {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.sq--plain > .sq__body {
+  background: rgba(var(--canvas-rgb), 0.85);
+  border: var(--hairline);
+}
+
+.sq__content {
+  position: relative;
+  z-index: 2;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Strict monochrome map container obeying the 3-color palette */
+.fx-map-wrap {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: var(--hairline);
+  background: var(--ink-06);
+}
+
+.fx-map-wrap .leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: var(--canvas);
+  font-family: var(--font-mono);
+}
+
+.fx-map-wrap .leaflet-tile-pane {
+  filter: grayscale(1) contrast(1.08) brightness(0.99);
+}
+:root[data-theme='dark'] .fx-map-wrap .leaflet-tile-pane {
+  filter: grayscale(1) invert(0.92) contrast(1.12);
+}
+
+.fx-map-wrap .leaflet-control-attribution {
+  background: rgba(var(--canvas-rgb), 0.78) !important;
+  color: var(--ink-65) !important;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-top-left-radius: 6px;
+}
+.fx-map-wrap .leaflet-control-attribution a {
+  color: var(--ink) !important;
+}
