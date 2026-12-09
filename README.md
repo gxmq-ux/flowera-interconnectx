@@ -1,5 +1,7 @@
 # FlowEra InterConnectX
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/gxmq-ux/flowera-interconnectx)
+
 Cross-ecosystem continuity platform uniting Apple (`macOS`, `iOS`, `iPadOS`), `Windows`, `Android`, `Linux`, and any modern web browser with end-to-end encrypted (`ECDH P-256` + `HKDF-SHA256` + `AES-GCM-256`) signaling and direct `WebRTC` peer-to-peer streaming.
 
 ## Architecture

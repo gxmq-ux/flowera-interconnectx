@@ -108,7 +108,7 @@ export async function initDb(): Promise<Db> {
     });
     dbInstance = pool as unknown as Db;
     dbKind = 'postgres';
-    await pool.query('CREATE EXTENSION IF NOT EXISTS pgcrypto');
+    await pool.query('CREATE EXTENSION IF NOT EXISTS pgcrypto').catch(() => {});
   } else {
     // Embedded PostgreSQL (WASM build of real Postgres) persisted to ./data/pg.
     const { PGlite } = await import('@electric-sql/pglite');
